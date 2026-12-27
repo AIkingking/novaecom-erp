@@ -22,12 +22,10 @@
         </router-link>
       </div>
       <svg class="hero-deco" viewBox="0 0 200 200" aria-hidden="true">
-        <circle cx="100" cy="100" r="96" fill="#ffd43b" />
-        <circle cx="100" cy="100" r="84" fill="#fff9db" />
-        <circle cx="100" cy="100" r="74" fill="#ffe066" />
-        <g stroke="#fff9db" stroke-width="7" stroke-linecap="round">
-          <path d="M100 26v148M26 100h148M47.7 47.7l104.6 104.6M152.3 47.7L47.7 152.3" />
-        </g>
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#93c5fd" stroke-width="3" />
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#67e8f9" stroke-width="2" stroke-dasharray="7 11" />
+        <path d="M100 34l10 56 56 10-56 10-10 56-10-56-56-10 56-10z" fill="#dbeafe" />
+        <circle cx="100" cy="100" r="10" fill="#2563eb" />
       </svg>
     </section>
 
@@ -302,7 +300,7 @@ onMounted(async () => {
   flex-wrap: wrap;
   gap: 16px;
   padding: 20px 24px;
-  background: linear-gradient(100deg, rgba(255, 212, 59, 0.16), rgba(255, 255, 255, 0) 55%), var(--app-card);
+  background: linear-gradient(100deg, rgba(37, 99, 235, 0.16), rgba(255, 255, 255, 0) 55%), var(--app-card);
 }
 .hero-main {
   position: relative;
@@ -323,8 +321,8 @@ onMounted(async () => {
   color: var(--app-text-3);
 }
 .role-tag {
-  color: #ad6800;
-  background: rgba(255, 212, 59, 0.22);
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.22);
 }
 .hero-actions {
   position: relative;
@@ -605,7 +603,7 @@ onMounted(async () => {
   background: rgba(208, 59, 59, 0.1);
 }
 .badge.warning {
-  color: #ad6800;
+  color: #1d4ed8;
   background: rgba(250, 178, 25, 0.16);
 }
 
@@ -663,15 +661,15 @@ onMounted(async () => {
 </style>
 
 <style>
-/* 暗色：欢迎条的柠檬黄渐变调淡（需要匹配根元素的 data-theme，不能放在 scoped 中） */
+/* 暗色：欢迎条的星航蓝渐变调淡（需要匹配根元素的 data-theme，不能放在 scoped 中） */
 html[data-theme='dark'] .workbench .hero {
-  background: linear-gradient(100deg, rgba(255, 212, 59, 0.07), rgba(0, 0, 0, 0) 55%), var(--app-card);
+  background: linear-gradient(100deg, rgba(37, 99, 235, 0.07), rgba(0, 0, 0, 0) 55%), var(--app-card);
 }
 html[data-theme='dark'] .workbench .hero-deco {
   opacity: 0.08;
 }
 html[data-theme='dark'] .workbench .role-tag {
-  color: #ffd666;
-  background: rgba(255, 212, 59, 0.1);
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.1);
 }
 </style>

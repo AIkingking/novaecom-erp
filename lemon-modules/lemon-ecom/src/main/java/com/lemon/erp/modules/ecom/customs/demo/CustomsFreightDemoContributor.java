@@ -137,7 +137,7 @@ public class CustomsFreightDemoContributor implements DemoContributor {
         tx.run("customs-doc", () -> {
             boolean us = "US".equals(country);
             Long id = docService.create(new CustomsRequests.Create(List.of(inboundId), country, "USD", new CustomsRequests.Header(
-                    "深圳市通达报关行有限公司", "盐田港", "9810", "FOB", "SEA", null, "纸箱", contract, "深圳市柠檬科技有限公司", "91440300MA5DEMO01X", // i18n-ignore 演示数据存库
+                    "深圳市通达报关行有限公司", "盐田港", "9810", "FOB", "SEA", null, "纸箱", contract, "深圳市星航科技有限公司", "91440300MA5DEMO01X", // i18n-ignore 演示数据存库
                     us ? "Lemon Demo LLC" : "Lemon Demo GmbH", us ? "1010 Harbor Blvd, Ontario, CA 91761, US" : "Hafenstrasse 10, 44145 Dortmund, DE", null)));
             if (declared != null) {
                 String no = "5303" + declared.getYear() + String.format("%010d", inboundId * 7919 % 1_000_000_000L);

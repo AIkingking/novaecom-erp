@@ -1,5 +1,5 @@
 # 前端镜像（Nginx + 前端静态文件，/api 转发到后端）：构建上下文为项目根目录
-#   docker build -f docker/web.Dockerfile -t lemon-ecom-web .
+#   docker build -f docker/web.Dockerfile -t novaecom-erp-web .
 
 # ---------- 构建 ----------
 FROM --platform=$BUILDPLATFORM node:22-alpine AS build

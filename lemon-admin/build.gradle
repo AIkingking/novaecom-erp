@@ -33,7 +33,7 @@ tasks.named('bootTestRun') {
 }
 
 tasks.named('bootJar') {
-    archiveFileName = 'lemon-ecom.jar'
+    archiveFileName = 'novaecom-erp.jar'
 }
 // 只需要可执行 jar
 tasks.named('jar') {

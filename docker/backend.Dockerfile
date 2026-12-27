@@ -1,5 +1,5 @@
 # 后端镜像：构建上下文为项目根目录
-#   docker build -f docker/backend.Dockerfile -t lemon-ecom-backend .
+#   docker build -f docker/backend.Dockerfile -t novaecom-erp-backend .
 
 # ---------- 构建 ----------
 FROM --platform=$BUILDPLATFORM eclipse-temurin:17-jdk AS build
@@ -21,9 +21,9 @@ ENV TZ=Asia/Shanghai \
     LEMON_UPLOAD_ATTACHMENTPATH=/data/attachments \
     JAVA_OPTS="-Xms512m -Xmx1g"
 WORKDIR /app
-COPY --from=build /src/lemon-admin/build/libs/lemon-ecom.jar /app/lemon-ecom.jar
+COPY --from=build /src/lemon-admin/build/libs/novaecom-erp.jar /app/novaecom-erp.jar
 VOLUME ["/data"]
 EXPOSE 8080
 HEALTHCHECK --interval=15s --timeout=5s --start-period=120s --retries=5 \
     CMD curl -fs http://localhost:8080/api/auth/config > /dev/null || exit 1
-ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/lemon-ecom.jar"]
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/novaecom-erp.jar"]

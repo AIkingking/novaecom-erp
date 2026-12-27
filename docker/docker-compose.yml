@@ -1,7 +1,7 @@
-# 柠檬跨境ERP 一键部署：MySQL + Redis + 后端 + Nginx（前端）
+# 星航跨境ERP（NovaEcom ERP）一键部署：MySQL + Redis + 后端 + Nginx（前端）
 #   cd docker && cp .env.example .env   # 修改其中的密码和密钥
 #   docker compose up -d --build
-name: lemon-ecom
+name: novaecom-erp
 
 services:
   mysql:
@@ -10,15 +10,15 @@ services:
     environment:
       TZ: Asia/Shanghai
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?请在 .env 中设置 MYSQL_ROOT_PASSWORD}
-      MYSQL_DATABASE: lemon_ecom
-      MYSQL_USER: lemon
+      MYSQL_DATABASE: novaecom_erp
+      MYSQL_USER: nova
       MYSQL_PASSWORD: ${DB_PASSWORD:?请在 .env 中设置 DB_PASSWORD}
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_general_ci
     volumes:
       - mysql-data:/var/lib/mysql
-      # 只在数据卷为空（第一次启动）时执行，导入到 lemon_ecom
+      # 只在数据卷为空（第一次启动）时执行，导入到 novaecom_erp
       - ../sql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
@@ -45,7 +45,7 @@ services:
     build:
       context: ..
       dockerfile: docker/backend.Dockerfile
-    image: ${IMAGE_PREFIX:-lemon-ecom}-backend:${IMAGE_TAG:-latest}
+    image: ${IMAGE_PREFIX:-novaecom-erp}-backend:${IMAGE_TAG:-latest}
     restart: unless-stopped
     depends_on:
       mysql:
@@ -53,8 +53,8 @@ services:
       redis:
         condition: service_healthy
     environment:
-      DB_URL: "jdbc:mysql://mysql:3306/lemon_ecom?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&nullCatalogMeansCurrent=true&allowPublicKeyRetrieval=true&useSSL=false"
-      DB_USERNAME: lemon
+      DB_URL: "jdbc:mysql://mysql:3306/novaecom_erp?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&nullCatalogMeansCurrent=true&allowPublicKeyRetrieval=true&useSSL=false"
+      DB_USERNAME: nova
       DB_PASSWORD: ${DB_PASSWORD}
       REDIS_HOST: redis
       REDIS_PORT: "6379"
@@ -74,7 +74,7 @@ services:
       LEMON_MINIAPP_SUBSCRIBE_TEMPLATE_ID: ${LEMON_MINIAPP_SUBSCRIBE_TEMPLATE_ID:-}
       JAVA_OPTS: ${JAVA_OPTS:--Xms512m -Xmx1g}
     volumes:
-      - lemon-files:/data
+      - nova-files:/data
 
   web:
     build:
@@ -82,7 +82,7 @@ services:
       dockerfile: docker/web.Dockerfile
       args:
         NPM_REGISTRY: ${NPM_REGISTRY:-}
-    image: ${IMAGE_PREFIX:-lemon-ecom}-web:${IMAGE_TAG:-latest}
+    image: ${IMAGE_PREFIX:-novaecom-erp}-web:${IMAGE_TAG:-latest}
     restart: unless-stopped
     depends_on:
       backend:
@@ -93,4 +93,4 @@ services:
 volumes:
   mysql-data:
   redis-data:
-  lemon-files:
+  nova-files:

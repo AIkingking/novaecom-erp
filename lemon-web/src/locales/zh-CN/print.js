@@ -185,7 +185,7 @@ export default {
     person: '张三'
   },
   common: {
-    defaultCompany: '柠檬跨境ERP',
+    defaultCompany: '星航跨境ERP',
     print: '打印',
     generating: '正在生成打印文件…'
   },

@@ -1,27 +1,21 @@
 <template>
   <div class="login-page">
-    <!-- 背景：柔和光斑 + 柠檬切片装饰 -->
+    <!-- 背景：柔和光斑 + 星轨装饰 -->
     <div class="bg" aria-hidden="true">
       <span class="glow glow-a" />
       <span class="glow glow-b" />
       <span class="glow glow-c" />
-      <svg class="slice slice-lg" viewBox="0 0 200 200">
-        <circle cx="100" cy="100" r="96" fill="#ffd43b" />
-        <circle cx="100" cy="100" r="84" fill="#fff9db" />
-        <circle cx="100" cy="100" r="74" fill="#ffe066" />
-        <g stroke="#fff9db" stroke-width="7" stroke-linecap="round">
-          <path d="M100 26v148M26 100h148M47.7 47.7l104.6 104.6M152.3 47.7L47.7 152.3" />
-        </g>
-        <circle cx="100" cy="100" r="11" fill="#fff9db" />
+      <svg class="orbit orbit-lg" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#93c5fd" stroke-width="2" opacity="0.5" />
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#67e8f9" stroke-width="1.5" stroke-dasharray="6 10" opacity="0.6" />
+        <path d="M100 34l10 56 56 10-56 10-10 56-10-56-56-10 56-10z" fill="#dbeafe" opacity="0.85" />
+        <circle cx="100" cy="100" r="10" fill="#2563eb" opacity="0.9" />
+        <circle cx="166" cy="48" r="5" fill="#06b6d4" />
       </svg>
-      <svg class="slice slice-sm" viewBox="0 0 200 200">
-        <circle cx="100" cy="100" r="96" fill="#94d82d" />
-        <circle cx="100" cy="100" r="84" fill="#f4fce3" />
-        <circle cx="100" cy="100" r="74" fill="#c0eb75" />
-        <g stroke="#f4fce3" stroke-width="7" stroke-linecap="round">
-          <path d="M100 26v148M26 100h148M47.7 47.7l104.6 104.6M152.3 47.7L47.7 152.3" />
-        </g>
-        <circle cx="100" cy="100" r="11" fill="#f4fce3" />
+      <svg class="orbit orbit-sm" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="88" fill="none" stroke="#a5f3fc" stroke-width="3" opacity="0.55" />
+        <path d="M100 50l8 42 42 8-42 8-8 42-8-42-42-8 42-8z" fill="#e0f2fe" opacity="0.9" />
+        <circle cx="100" cy="100" r="8" fill="#1d4ed8" />
       </svg>
     </div>
 
@@ -43,7 +37,7 @@
           <AppLogo :size="48" />
           <div>
             <div class="brand-name">{{ configStore.systemName }}</div>
-            <div class="brand-en">LEMON ERP</div>
+            <div class="brand-en">NOVAECOM ERP</div>
           </div>
         </div>
         <h1 class="brand-title">{{ $t('login.brandLine1') }}<br />{{ $t('login.brandLine2') }}<span class="highlight">{{ $t('login.brandHighlight') }}</span></h1>
@@ -206,7 +200,7 @@ async function refreshCaptcha() {
   captchaImage.value = c.image
 }
 // ---------------------------------------------------------------- 演示账号
-const DEMO_TENANT = '柠檬科技' // i18n-ignore 内置演示租户的名称（数据）
+const DEMO_TENANT = '星航科技' // i18n-ignore 内置演示租户的名称（数据）
 const DEMO_PASSWORD = 'admin123'
 /** 点击演示账号填入表单；演示模式下默认填好超级管理员，直接点登录即可 */
 function fillDemo(username) {
@@ -288,13 +282,13 @@ async function handleLogin() {
 
 <style scoped>
 .login-page {
-  --login-bg: #fffdf3;
+  --login-bg: #f5f9ff;
   --login-card: rgba(255, 255, 255, 0.86);
   --login-card-border: rgba(255, 255, 255, 0.9);
   --login-module: rgba(255, 255, 255, 0.72);
-  --login-shadow: 0 24px 60px -20px rgba(120, 90, 0, 0.25), 0 8px 24px -12px rgba(0, 0, 0, 0.08);
+  --login-shadow: 0 24px 60px -20px rgba(30, 64, 175, 0.22), 0 8px 24px -12px rgba(0, 0, 0, 0.08);
   --login-glow-opacity: 1;
-  --login-slice-opacity: 0.9;
+  --login-orbit-opacity: 0.9;
   position: relative;
   min-height: 100vh;
   display: flex;
@@ -320,14 +314,14 @@ async function handleLogin() {
   height: 520px;
   top: -160px;
   left: -120px;
-  background: rgba(255, 212, 59, 0.45);
+  background: rgba(37, 99, 235, 0.45);
 }
 .glow-b {
   width: 460px;
   height: 460px;
   right: -140px;
   bottom: -160px;
-  background: rgba(148, 216, 45, 0.35);
+  background: rgba(6, 182, 212, 0.24);
 }
 .glow-c {
   width: 360px;
@@ -336,17 +330,17 @@ async function handleLogin() {
   left: 40%;
   background: color-mix(in srgb, var(--app-primary) 12%, transparent);
 }
-.slice {
+.orbit {
   position: absolute;
-  opacity: var(--login-slice-opacity);
+  opacity: var(--login-orbit-opacity);
 }
-.slice-lg {
+.orbit-lg {
   width: 380px;
   top: -120px;
   right: 30%;
   transform: rotate(18deg);
 }
-.slice-sm {
+.orbit-sm {
   width: 180px;
   bottom: 48px;
   left: -50px;
@@ -409,7 +403,7 @@ async function handleLogin() {
 .highlight {
   position: relative;
   white-space: nowrap;
-  background: linear-gradient(transparent 62%, rgba(255, 212, 59, 0.7) 62%);
+  background: linear-gradient(transparent 62%, rgba(37, 99, 235, 0.7) 62%);
 }
 .brand-desc {
   font-size: 15px;
@@ -460,8 +454,8 @@ async function handleLogin() {
   font-size: 12px;
   padding: 3px 12px;
   border-radius: 999px;
-  color: #ad6800;
-  background: rgba(255, 212, 59, 0.22);
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.22);
 }
 
 /* 登录卡片 */
@@ -581,7 +575,7 @@ async function handleLogin() {
   font-size: 12px;
   line-height: 1.7;
   color: var(--app-text-2);
-  background: rgba(255, 212, 59, 0.14);
+  background: rgba(37, 99, 235, 0.14);
 }
 .demo-account {
   color: inherit;
@@ -600,7 +594,7 @@ async function handleLogin() {
   margin-right: 6px;
   border-radius: 50%;
   vertical-align: middle;
-  background: #fab005;
+  background: #2563eb;
 }
 .copyright {
   position: relative;
@@ -639,13 +633,13 @@ html[data-theme='dark'] .login-page {
   --login-module: rgba(255, 255, 255, 0.04);
   --login-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
   --login-glow-opacity: 0.35;
-  --login-slice-opacity: 0.18;
+  --login-orbit-opacity: 0.18;
 }
 html[data-theme='dark'] .login-page .highlight {
-  background: linear-gradient(transparent 70%, rgba(255, 212, 59, 0.35) 70%);
+  background: linear-gradient(transparent 70%, rgba(37, 99, 235, 0.35) 70%);
 }
 html[data-theme='dark'] .login-page .brand-tags span {
-  color: #ffd666;
-  background: rgba(255, 212, 59, 0.1);
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.1);
 }
 </style>

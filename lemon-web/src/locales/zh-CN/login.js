@@ -6,9 +6,9 @@ export default {
     back: '返回上一页',
     home: '回到首页'
   },
-  brandLine1: '让企业经营',
-  brandLine2: '像柠檬一样',
-  brandHighlight: '清新高效',
+  brandLine1: '让全球生意',
+  brandLine2: '一路星航，',
+  brandHighlight: '高效稳赢',
   brandDesc: '从多平台店铺、订单、刊登到采购补货、头程物流、海外仓与财务结算，一套系统打通跨境电商业务全流程，数据实时联动、账实一致。',
   tagWorkflow: '审批流程',
   tagDataPerm: '数据权限',

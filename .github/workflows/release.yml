@@ -31,10 +31,10 @@ jobs:
         include:
           - name: backend
             dockerfile: docker/backend.Dockerfile
-            title: 柠檬跨境ERP 后端
+            title: 星航跨境ERP 后端
           - name: web
             dockerfile: docker/web.Dockerfile
-            title: 柠檬跨境ERP 前端（Nginx）
+            title: 星航跨境ERP 前端（Nginx）
     steps:
       - uses: actions/checkout@v5
         with:
@@ -49,7 +49,7 @@ jobs:
       - id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ghcr.io/${{ github.repository_owner }}/lemon-ecom-${{ matrix.name }}
+          images: ghcr.io/${{ github.repository_owner }}/novaecom-erp-${{ matrix.name }}
           tags: |
             type=semver,pattern={{version}},value=${{ env.TAG }}
             type=semver,pattern={{major}}.{{minor}},value=${{ env.TAG }}
@@ -96,19 +96,19 @@ jobs:
         run: |
           VERSION="${TAG#v}"
           mkdir -p dist
-          cp lemon-admin/build/libs/lemon-ecom.jar "dist/lemon-ecom-${VERSION}.jar"
-          (cd lemon-web/dist && zip -qr "../../dist/lemon-web-${VERSION}.zip" .)
+          cp lemon-admin/build/libs/novaecom-erp.jar "dist/novaecom-erp-${VERSION}.jar"
+          (cd lemon-web/dist && zip -qr "../../dist/novaecom-web-${VERSION}.zip" .)
           cp sql/init.sql dist/init.sql
           # Docker 部署包：使用 ghcr.io 上的镜像，解压后进入 docker 目录执行 docker compose up -d
-          mkdir -p "pkg/lemon-ecom-docker-${VERSION}/docker" "pkg/lemon-ecom-docker-${VERSION}/sql"
-          cp sql/init.sql "pkg/lemon-ecom-docker-${VERSION}/sql/"
+          mkdir -p "pkg/novaecom-erp-docker-${VERSION}/docker" "pkg/novaecom-erp-docker-${VERSION}/sql"
+          cp sql/init.sql "pkg/novaecom-erp-docker-${VERSION}/sql/"
           # 去掉 build 配置，直接拉取镜像
           sed -e '/^    build:/,/^    image:/{/^    image:/!d;}' -e 's#docker compose up -d --build#docker compose up -d#' \
-              docker/docker-compose.yml > "pkg/lemon-ecom-docker-${VERSION}/docker/docker-compose.yml"
-          sed -e "s#^IMAGE_PREFIX=.*#IMAGE_PREFIX=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lemon-ecom#" \
+              docker/docker-compose.yml > "pkg/novaecom-erp-docker-${VERSION}/docker/docker-compose.yml"
+          sed -e "s#^IMAGE_PREFIX=.*#IMAGE_PREFIX=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/novaecom-erp#" \
               -e "s#^IMAGE_TAG=.*#IMAGE_TAG=${VERSION}#" \
-              docker/.env.example > "pkg/lemon-ecom-docker-${VERSION}/docker/.env.example"
-          (cd pkg && zip -qr "../dist/lemon-ecom-docker-${VERSION}.zip" .)
+              docker/.env.example > "pkg/novaecom-erp-docker-${VERSION}/docker/.env.example"
+          (cd pkg && zip -qr "../dist/novaecom-erp-docker-${VERSION}.zip" .)
           (cd dist && sha256sum * > SHA256SUMS.txt)
           ls -lh dist
       - name: 上传到 Release

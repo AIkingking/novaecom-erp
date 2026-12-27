@@ -185,7 +185,7 @@ export default {
     person: 'John Doe'
   },
   common: {
-    defaultCompany: 'Lemon Ecom ERP',
+    defaultCompany: 'NovaEcom ERP',
     print: 'Print',
     generating: 'Generating print file…'
   },

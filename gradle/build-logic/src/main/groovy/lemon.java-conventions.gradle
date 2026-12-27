@@ -17,6 +17,8 @@ java {
 }
 
 repositories {
+    // 星航优化：国内镜像优先，官方源兜底，显著缩短首次构建时间
+    maven { url 'https://maven.aliyun.com/repository/public' }
     mavenCentral()
 }
 

@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# 构建柠檬跨境ERP 的后端、前端镜像，可选推送到镜像仓库
+# 构建星航跨境ERP（NovaEcom ERP）的后端、前端镜像，可选推送到镜像仓库
 #
-#   ./docker/build.sh                                  # 构建 lemon-ecom-backend:latest、lemon-ecom-web:latest
+#   ./docker/build.sh                                  # 构建 novaecom-erp-backend:latest、novaecom-erp-web:latest
 #   ./docker/build.sh -t 1.0.0                         # 指定标签
-#   ./docker/build.sh -p registry.example.com/lemon/lemon-ecom -t 1.0.0 --push
+#   ./docker/build.sh -p registry.example.com/nova/novaecom-erp -t 1.0.0 --push
 #   ./docker/build.sh --npm-registry https://registry.npmmirror.com
 #   ./docker/build.sh --platform linux/amd64           # 在 Apple 芯片的电脑上构建给 x86 服务器使用的镜像
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-PREFIX=lemon-ecom
+PREFIX=novaecom-erp
 TAG=latest
 PUSH=false
 NPM_REGISTRY=

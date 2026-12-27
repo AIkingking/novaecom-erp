@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use NovaEcom ERP (星航跨境ERP), please cite both this derivative release and the upstream Lemon Ecom ERP project."
+title: "星航跨境ERP · NovaEcom ERP"
+type: software
+authors:
+  - name: "AIkingking"
+    alias: "kingking"
+version: 1.0.0
+date-released: "2026-12-27"
+license: GPL-3.0-only
+repository-code: "https://github.com/AIkingking/novaecom-erp"
+url: "https://github.com/AIkingking/novaecom-erp"
+abstract: "基于柠檬跨境ERP（GPL-3.0）衍生的开源跨境电商 ERP：独立品牌视觉、国内构建加速、一键本地体验与容器化发布优化。"
+keywords:
+  - cross-border-ecommerce
+  - erp
+  - spring-boot
+  - vue3
+  - gpl-3.0
+references:
+  - type: software
+    title: "柠檬跨境ERP · Lemon Ecom ERP"
+    authors:
+      - name: "MakeSomeFakeNews"
+    version: "upstream ee57773"
+    date-released: "2026-12-25"
+    license: GPL-3.0-only
+    repository-code: "https://github.com/MakeSomeFakeNews/lemon-ecom"
+    abstract: "开源免费、可私有化部署的跨境电商 ERP，支持 12 个电商平台、业财一体、自动化与 AI 运营助手。"
