@@ -15,6 +15,7 @@ import com.lemon.erp.framework.security.datascope.RowFilterInterceptor;
 import com.lemon.erp.framework.tenant.LemonTenantLineHandler;
 import com.lemon.erp.framework.tenant.TenantProperties;
 import org.apache.ibatis.executor.Executor;
+import org.apache.ibatis.mapping.DatabaseIdProvider;
 import org.apache.ibatis.mapping.MappedStatement;
 import org.apache.ibatis.mapping.SqlCommandType;
 import org.apache.ibatis.reflection.MetaObject;
@@ -22,7 +23,11 @@ import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import javax.sql.DataSource;
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.time.LocalDateTime;
+import java.util.Locale;
 import java.util.Map;
 
 @Configuration
@@ -52,6 +57,29 @@ public class MybatisPlusConfig {
         interceptor.addInnerInterceptor(new BlockAttackInnerInterceptor());
         interceptor.addInnerInterceptor(new CreateByInnerInterceptor());
         return interceptor;
+    }
+
+    /**
+     * 数据库方言标识：供 XML 中带 databaseId 的语句按库选择实现。
+     * 星航优化：MySQL 保留原子 INSERT ... ON DUPLICATE KEY UPDATE，H2 演示库使用 MERGE USING，
+     * 让免装数据库的本地演示数据能完整生成（H2 LEGACY 模式不兼容 ON DUPLICATE KEY UPDATE）。
+     */
+    @Bean
+    public DatabaseIdProvider databaseIdProvider() {
+        return (DataSource dataSource) -> {
+            try (Connection connection = dataSource.getConnection()) {
+                String product = connection.getMetaData().getDatabaseProductName().toLowerCase(Locale.ROOT);
+                if (product.contains("h2")) {
+                    return "h2";
+                }
+                if (product.contains("mysql") || product.contains("mariadb")) {
+                    return "mysql";
+                }
+                return null;
+            } catch (SQLException e) {
+                return null;
+            }
+        };
     }
 
     /**
