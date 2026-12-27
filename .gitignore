@@ -46,6 +46,9 @@ lemon-web/.vite/
 ### 上传文件、业务附件 ###
 /uploads/
 /attachments/
+# 星航优化：bootTestRun 的工作目录在 lemon-admin，避免演示数据图片进入版本库
+/lemon-admin/uploads/
+/lemon-admin/attachments/
 
 ### Docker ###
 docker/.env
