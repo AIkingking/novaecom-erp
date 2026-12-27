@@ -198,7 +198,7 @@ function openLink(link) {
     &--active {
       font-weight: 600;
       color: $l-brand-from;
-      background: $l-lemon;
+      background: $l-accent;
     }
   }
   &__main {

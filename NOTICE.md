@@ -15,9 +15,10 @@
 1. **独立品牌与视觉体系**：新名称、新 Logo（北极星与星轨）、favicon、登录页与工作台视觉配色、系统默认名称、AI 助手欢迎语、打印默认公司名、中英文品牌标语。
 2. **演示数据与租户品牌化**：内置演示租户改为「星航科技」，初始化脚本与演示公司名同步更新。
 3. **国内构建加速**：Gradle Wrapper 与构建依赖优先使用腾讯云 / 阿里云镜像，官方源兜底，缩短首次构建时间。
-4. **容器与发布链路品牌化**：Docker Compose 项目名、数据库名、镜像名、Release 产物名、CI/Release 工作流文案统一为 NovaEcom ERP。
-5. **安全与部署体验**：明确开发环境 JWT 默认密钥仅用于本地体验，生产必须通过环境变量注入；新增一键本地启动脚本 `start-local.bat` / `start-local.sh`。
-6. **文档**：新增本 `NOTICE.md`、`CITATION.cff`、`CHANGELOG.md`，重写 `README.md`，上游完整功能说明归档于 `docs/UPSTREAM_README.md`。
+4. **免装数据库体验修复**：修复 `bootTestRun` 缺少 H2 数据源与内存缓存参数的问题，使上游文档承诺的「免装 MySQL / Redis 体验」真正可用。
+5. **容器与发布链路品牌化**：Docker Compose 项目名、数据库名、镜像名、Release 产物名、CI/Release 工作流文案统一为 NovaEcom ERP。
+6. **安全与部署体验**：明确开发环境 JWT 默认密钥仅用于本地体验，生产必须通过环境变量注入；新增一键本地启动脚本 `start-local.bat` / `start-local.sh`。
+7. **文档**：新增本 `NOTICE.md`、`CITATION.cff`、`SECURITY.md`、`CHANGELOG.md`，重写 `README.md`，上游完整功能说明归档于 `docs/UPSTREAM_README.md`。
 
 ## 许可与再分发
 

@@ -13,6 +13,7 @@
 ### 工程优化
 - Gradle Wrapper 与插件/依赖仓库优先使用腾讯云、阿里云镜像，官方源兜底，国内首次构建从超时改为分钟级可用
 - 可执行 jar 与 Docker 镜像、Compose 项目、数据库名、Release 打包产物统一为 `novaecom-erp`
+- 修复上游「免装数据库体验」启动配置缺口：`bootTestRun` 显式注入 H2 内存库与内存缓存参数，使文档承诺的免装 MySQL / Redis 体验真正开箱可用
 - 新增 Windows / macOS / Linux 一键本地体验脚本 `start-local.bat`、`start-local.sh`，自动探测便携 JDK 并启动前后端
 
 ### 安全与合规

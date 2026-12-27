@@ -1,7 +1,7 @@
 {
-  "name": "柠檬跨境ERP",
+  "name": "星航跨境ERP",
   "appid": "",
-  "description": "柠檬跨境ERP 移动端：审批、消息、仓库扫码作业、商品速查、快速开单",
+  "description": "星航跨境ERP 移动端：审批、消息、仓库扫码作业、商品速查、快速开单",
   "versionName": "1.0.0",
   "versionCode": "100",
   "locale": "zh-Hans",
@@ -20,7 +20,7 @@
     }
   },
   "h5": {
-    "title": "Lemon ERP",
+    "title": "NOVA ERP",
     "router": {
       "mode": "hash"
     }

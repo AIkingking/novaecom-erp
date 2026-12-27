@@ -1,6 +1,6 @@
 /** Common texts (common.xxx) */
 export default {
-  appName: 'Lemon Ecom ERP',
+  appName: 'NovaEcom ERP',
   tab: {
     workbench: 'Home',
     approval: 'Approvals',

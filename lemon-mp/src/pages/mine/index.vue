@@ -192,7 +192,7 @@ function unbind() {
       line-height: 124rpx;
       text-align: center;
       color: $l-brand-from;
-      background: $l-lemon;
+      background: $l-accent;
     }
   }
   &__who {

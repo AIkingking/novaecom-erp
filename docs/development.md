@@ -1,4 +1,6 @@
-# 柠檬跨境ERP 开发文档
+# 星航跨境ERP · NovaEcom ERP 开发文档
+
+> 本文档基于上游 [柠檬跨境ERP（Lemon Ecom ERP）](https://github.com/MakeSomeFakeNews/lemon-ecom) 开发文档（GPL-3.0）衍生，保留原作者技术约定与致谢；星航衍生版的改动见根目录 `NOTICE.md` 与 `CHANGELOG.md`。
 
 [在线演示](https://ecom.dqq.me) · 免安装体验电商看板、平台订单和利润报表，演示数据只读。
 

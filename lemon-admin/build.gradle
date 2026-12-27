@@ -28,8 +28,53 @@ tasks.named('bootRun') {
 }
 
 // 本地体验（./gradlew bootTestRun）启动后自动生成电商演示数据；集成测试（test 任务）不自动生成
+// 星航优化：显式注入 H2 内存库、内存缓存与建表脚本，覆盖 dev profile 的 MySQL / Redis 默认配置，
+// 让「免装数据库一键体验」真正开箱可用（上游文档声明支持，但缺少对应启动参数与 H2 初始化脚本）。
 tasks.named('bootTestRun') {
+    def h2Init = layout.buildDirectory.file('h2-init.sql')
     systemProperty 'lemon.ecom.demo-data.auto-generate', System.getenv('LEMON_ECOM_DEMO_DATA') ?: 'true'
+    systemProperty 'spring.datasource.driver-class-name', 'org.h2.Driver'
+    // MODE=LEGACY 同时兼容 Flowable 的 IDENTITY 类型与建表脚本的 AUTO_INCREMENT
+    systemProperty 'spring.datasource.url', 'jdbc:h2:mem:novaecom;MODE=LEGACY;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1'
+    systemProperty 'spring.datasource.username', 'sa'
+    systemProperty 'spring.datasource.password', ''
+    systemProperty 'lemon.cache.type', 'memory'
+    systemProperty 'spring.sql.init.mode', 'always'
+    systemProperty 'spring.sql.init.encoding', 'UTF-8'
+    systemProperty 'spring.sql.init.schema-locations', "file:${h2Init.get().asFile.absolutePath}"
+    doFirst {
+        // 将 MySQL 初始化脚本转换为 H2 LEGACY 兼容语法
+        def lines = rootProject.file('sql/init.sql').getText('UTF-8').readLines()
+        def out = []
+        def indexes = []
+        def table = null
+        for (String line : lines) {
+            if (line.trim().startsWith('SET NAMES')) continue
+            def tm = (line =~ /(?i)^\s*CREATE\s+TABLE\s+`?(\w+)`?\s*\(/)
+            if (tm.find()) table = tm.group(1)
+            // MySQL 行内 KEY 索引在 H2 中需拆成独立的 CREATE INDEX 语句
+            def km = (line =~ /(?i)^\s*KEY\s+(\w+)\s+(\([^)]*\))(,?)\s*$/)
+            if (km.matches()) {
+                if (table == null) throw new GradleException("MySQL KEY 语句找不到所属表：$line")
+                indexes << "CREATE INDEX IF NOT EXISTS ${km.group(1)} ON ${table} ${km.group(2)};"
+                while (out && out.last().trim().startsWith('--')) out.remove(out.size() - 1)
+                if (!km.group(3)) {
+                    int i = out.size() - 1
+                    while (i >= 0 && (out[i].trim().isEmpty() || out[i].trim().startsWith('--'))) i--
+                    if (i >= 0) out[i] = out[i].replaceFirst(/,\s*$/, '')
+                }
+                continue
+            }
+            def cleaned = line
+                    .replaceAll(/ENGINE\s*=\s*InnoDB\s+DEFAULT\s+CHARSET\s*=\s*utf8mb4/, '')
+                    .replaceAll(/\s+COMMENT\s*=\s*'[^']*'/, '')
+                    .replaceAll(/\s+COMMENT\s+'[^']*'/, '')
+                    .replaceAll(/(?i)\bUNIQUE\s+KEY\s+(\w+)\s+\(/, 'CONSTRAINT $1 UNIQUE (')
+                    .replaceAll(/(?i)\bALTER\s+TABLE\s+(\w+)\s+AUTO_INCREMENT\s*=\s*(\d+)/, 'ALTER TABLE $1 ALTER COLUMN id RESTART WITH $2')
+            out << cleaned
+        }
+        h2Init.get().asFile.setText(out.join('\n') + '\n' + indexes.join('\n') + '\n', 'UTF-8')
+    }
 }
 
 tasks.named('bootJar') {
