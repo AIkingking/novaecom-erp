@@ -8,7 +8,7 @@ echo   NovaEcom ERP (星航跨境ERP) - Local Quick Start
 echo ============================================================
 
 if not defined JAVA_HOME (
-  for /d %%J in ("%~dp0.tools\jdk-*") do set "JAVA_HOME=%%~J"
+  for /d %%J in ("%~dp0.tools\jdk-*" "%~dp0..\.tools\jdk-*") do set "JAVA_HOME=%%~J"
 )
 if not defined JAVA_HOME (
   echo [ERROR] JDK 17 not found.

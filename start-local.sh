@@ -4,8 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 if [ -z "${JAVA_HOME:-}" ]; then
-  for d in .tools/jdk-*; do
-    [ -d "$d" ] && export JAVA_HOME="$(pwd)/$d" && break
+  for d in .tools/jdk-* ../.tools/jdk-*; do
+    [ -d "$d" ] && export JAVA_HOME="$(cd "$d" && pwd)" && break
   done
 fi
 if [ -z "${JAVA_HOME:-}" ] || [ ! -x "$JAVA_HOME/bin/java" ]; then
